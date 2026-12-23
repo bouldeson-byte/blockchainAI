@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rénover par les loyers : démo investisseur</title>
+<meta name="description" content="Démo pédagogique d'un projet étudiant NEOMA : financer la rénovation énergétique de logements loués et toucher une part des loyers.">
+<style>
+  :root {
+    /* Couleurs NEOMA (violet et gris) : modifiez ici si vous avez la charte exacte */
+    --violet: #5B2A86;
+    --violet-fonce: #44206A;
+    --violet-nuit: #2A1240;
+    --lavande: #F1EBF7;
+    --lavande-trait: #DCCDEA;
+    --gris: #6E6F73;
+    --gris-trait: #DCDCE0;
+    --texte: #2F2D33;
+    --blanc: #FFFFFF;
+    /* Étiquette énergie (DPE) : seules couleurs vives du site */
+    --dpe-a: #2E9E5B; --dpe-b: #5DB14E; --dpe-c: #A3C94A; --dpe-d: #F2D23A;
+    --dpe-e: #F0A33A; --dpe-f: #E8722E; --dpe-g: #D9392E;
+    --rayon: 6px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--texte);
+    background: var(--blanc);
+  }
+  h1, h2, h3 { color: var(--violet-nuit); margin: 0; line-height: 1.15; }
+  p { margin: 0; }
+  a { color: var(--violet); }
+  button { font: inherit; }
+  :focus-visible { outline: 3px solid var(--violet-nuit); outline-offset: 2px; }
+  .conteneur { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  section[id] { scroll-margin-top: 72px; }
+
+  /* Bandeau démo */
+  .bandeau-demo { background: var(--lavande); color: var(--violet-nuit); font-size: 14px; }
+  .bandeau-demo .conteneur { padding-top: 8px; padding-bottom: 8px; }
+
+  /* En-tête */
+  .entete { position: sticky; top: 0; z-index: 10; background: var(--blanc); border-bottom: 1px solid var(--gris-trait); }
+  .entete .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--violet-nuit); font-weight: 700; font-size: 18px; white-space: nowrap; }
+  .marque-logo { display: inline-flex; gap: 2px; }
+  .marque-logo i { display: block; width: 6px; height: 22px; border-radius: 1px; }
+  .nav { display: flex; align-items: center; gap: 22px; }
+  .nav a { color: var(--texte); text-decoration: none; font-size: 15px; white-space: nowrap; }
+  .nav a:hover { color: var(--violet); text-decoration: underline; }
+  .nav-court { display: none; }
+  .pastille { display: inline-block; min-width: 22px; padding: 1px 7px; margin-left: 4px; border-radius: 999px; background: var(--violet); color: var(--blanc); font-size: 13px; font-weight: 700; text-align: center; }
+
+  /* Ouverture */
+  .ouverture { padding: 56px 0 48px; }
+  .ouverture .conteneur { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: center; }
+  .ouverture h1 { font-size: 44px; letter-spacing: -0.02em; max-width: 15em; }
+  .chapeau { margin-top: 18px; font-size: 20px; line-height: 1.45; color: var(--gris); max-width: 32em; }
+  .actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .bouton-principal, .bouton-secondaire {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; padding: 0 20px; border-radius: var(--rayon);
+    font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer;
+  }
+  .bouton-principal { background: var(--violet); color: var(--blanc); border: 2px solid var(--violet); }
+  .bouton-principal:hover { background: var(--violet-fonce); border-color: var(--violet-fonce); }
+  .bouton-principal:disabled { background: #B9A6CB; border-color: #B9A6CB; cursor: not-allowed; }
+  .bouton-secondaire { background: var(--blanc); color: var(--violet); border: 2px solid var(--violet); }
+  .bouton-secondaire:hover { background: var(--lavande); }
+
+  /* Étiquette énergie de l'ouverture */
+  .echelle { display: grid; gap: 6px; }
+  .echelle-ligne { display: flex; align-items: center; gap: 12px; }
+  .echelle-barre {
+    height: 34px; padding-left: 12px; display: flex; align-items: center;
+    font-weight: 700; font-size: 18px;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+  }
+  .repere { font-size: 14px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .repere-avant { color: var(--violet-nuit); border: 2px solid var(--violet-nuit); }
+  .repere-apres { color: var(--blanc); background: var(--violet); border: 2px solid var(--violet); }
+  .echelle-legende { margin-top: 12px; font-size: 14px; color: var(--gris); }
+
+  .dpe-a { background: var(--dpe-a); color: var(--blanc); }
+  .dpe-b { background: var(--dpe-b); color: var(--violet-nuit); }
+  .dpe-c { background: var(--dpe-c); color: var(--violet-nuit); }
+  .dpe-d { background: var(--dpe-d); color: var(--violet-nuit); }
+  .dpe-e { background: var(--dpe-e); color: var(--violet-nuit); }
+  .dpe-f { background: var(--dpe-f); color: var(--violet-nuit); }
+  .dpe-g { background: var(--dpe-g); color: var(--blanc); }
+
+  /* Comment ça marche */
+  .etapes { background: var(--lavande); padding: 44px 0; }
+  .etapes h2 { font-size: 28px; }
+  .etapes-liste { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .etapes-liste li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+  .etape-num { width: 40px; height: 40px; border-radius: 50%; background: var(--violet); color: var(--blanc); font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+  .etapes-liste h3 { font-size: 18px; margin-top: 8px; }
+  .etapes-liste p { margin-top: 6px; color: var(--texte); max-width: 30em; }
+
+  /* Logements */
+  .logements { padding: 52px 0 24px; }
+  .titre-rangee { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .titre-rangee h2 { font-size: 28px; }
+  .compte { color: var(--gris); font-size: 15px; }
+  .filtres { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .filtre { min-height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--lavande-trait); background: var(--blanc); color: var(--violet-nuit); cursor: pointer; font-size: 15px; }
+  .filtre:hover { border-color: var(--violet); }
+  .filtre[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: var(--blanc); font-weight: 700; }
+
+  .grille { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .fiche { border: 1px solid var(--gris-trait); border-radius: var(--rayon); padding: 20px; display: flex; flex-direction: column; gap: 14px; background: var(--blanc); }
+  .fiche-haut { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .passage { display: inline-flex; align-items: center; gap: 6px; color: var(--gris); }
+  .tuile { width: 34px; height: 34px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; }
+  .etat-finance { font-size: 13px; font-weight: 700; color: var(--violet-nuit); background: var(--lavande); padding: 3px 10px; border-radius: 999px; }
+  .fiche h3 { font-size: 20px; }
+  .lieu { display: flex; align-items: center; gap: 6px; color: var(--gris); margin-top: 4px; }
+  .chiffres { display: grid; grid-template-columns: 1.2fr 0.8fr 1fr; gap: 10px; border-top: 1px solid var(--gris-trait); padding-top: 14px; }
+  .chiffre-valeur { font-weight: 700; font-size: 18px; color: var(--violet-nuit); }
+  .chiffre-valeur.grand { font-size: 26px; color: var(--violet); line-height: 1.1; }
+  .chiffre-libelle { font-size: 13px; color: var(--gris); }
+  .jauge { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .jauge i { display: block; width: 14px; height: 8px; border-radius: 2px; background: var(--lavande-trait); }
+  .jauge i.plein { background: var(--violet); }
+  .risque { display: flex; flex-direction: column; gap: 5px; }
+  .collecte-texte { display: flex; justify-content: space-between; font-size: 14px; color: var(--texte); }
+  .barre { height: 8px; border-radius: 999px; background: var(--lavande); overflow: hidden; margin-top: 6px; }
+  .barre span { display: block; height: 100%; background: var(--violet); border-radius: 999px; transition: width .4s ease; }
+  .fiche .bouton-principal, .fiche .bouton-secondaire { width: 100%; margin-top: auto; }
+
+  /* Portefeuille */
+  .portefeuille { padding: 40px 0 64px; }
+  .portefeuille h2 { font-size: 28px; }
+  .portefeuille h2:focus { outline: none; }
+  .vide { margin-top: 18px; border: 1px dashed var(--lavande-trait); border-radius: var(--rayon); padding: 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--gris); }
+  .resume { margin-top: 20px; display: flex; gap: 40px; flex-wrap: wrap; }
+  .resume-valeur { font-size: 28px; font-weight: 700; color: var(--violet); }
+  .resume-libelle { font-size: 14px; color: var(--gris); }
+  .tableau { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 15px; }
+  .tableau th { text-align: left; font-weight: 700; color: var(--gris); font-size: 13px; padding: 8px 10px; border-bottom: 1px solid var(--gris-trait); }
+  .tableau td { padding: 12px 10px; border-bottom: 1px solid var(--gris-trait); }
+  .tableau .nombre { text-align: right; white-space: nowrap; }
+
+  /* Pied de page */
+  .pied { background: var(--violet-nuit); color: #E9E1F2; padding: 32px 0; font-size: 14px; }
+  .pied p + p { margin-top: 8px; }
+  .pied strong { color: var(--blanc); }
+
+  /* Tiroir (fiche détaillée) */
+  .voile { position: fixed; inset: 0; background: rgba(42, 18, 64, 0.45); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; z-index: 20; }
+  .voile.ouvert { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+  .tiroir {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100%);
+    background: var(--blanc); z-index: 30; display: flex; flex-direction: column;
+    transform: translateX(100%); visibility: hidden;
+    transition: transform .25s ease, visibility 0s linear .25s;
+    box-shadow: -8px 0 24px rgba(42, 18, 64, 0.18);
+  }
+  .tiroir.ouvert { transform: none; visibility: visible; transition: transform .25s ease; }
+  .tiroir-entete { display: flex; justify-content: flex-end; padding: 12px 16px; border-bottom: 1px solid var(--gris-trait); }
+  .bouton-fermer { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: var(--violet-nuit); font-weight: 700; cursor: pointer; padding: 8px; border-radius: var(--rayon); }
+  .bouton-fermer:hover { background: var(--lavande); }
+  .tiroir-corps { overflow-y: auto; padding: 24px 28px 32px; }
+  .tiroir-corps h2 { font-size: 26px; }
+  .tiroir-corps h2:focus { outline: none; }
+  .tiroir-corps h3 { font-size: 19px; }
+  .sous-titre { margin-top: 10px; display: flex; align-items: center; gap: 10px; color: var(--gris); }
+  .description { margin-top: 16px; }
+  .faits { margin: 20px 0 0; display: grid; gap: 0; }
+  .faits > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--gris-trait); }
+  .faits dt { color: var(--gris); flex: none; max-width: 55%; }
+  .faits dd { margin: 0; font-weight: 700; text-align: right; color: var(--violet-nuit); }
+  .faits dd small { display: block; font-weight: 400; color: var(--gris); font-size: 13px; }
+  .encadre-risque { margin-top: 16px; background: var(--lavande); border-radius: var(--rayon); padding: 14px 16px; font-size: 15px; }
+  .encadre-risque strong { color: var(--violet-nuit); }
+
+  .simulateur { margin-top: 26px; padding-top: 22px; border-top: 2px solid var(--violet); }
+  .simulateur label { display: block; margin-top: 14px; font-weight: 700; color: var(--violet-nuit); }
+  .saisie { margin-top: 8px; display: flex; align-items: stretch; gap: 8px; }
+  .pas { width: 46px; border-radius: var(--rayon); border: 1px solid var(--lavande-trait); background: var(--blanc); color: var(--violet); font-size: 22px; font-weight: 700; cursor: pointer; }
+  .pas:hover { background: var(--lavande); }
+  .champ { flex: 1; display: flex; align-items: center; border: 1px solid var(--gris); border-radius: var(--rayon); padding: 0 12px; }
+  .champ:focus-within { outline: 3px solid var(--violet-nuit); outline-offset: 2px; }
+  .champ input { flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 20px; font-weight: 700; color: var(--violet-nuit); padding: 10px 0; background: transparent; }
+  .champ span { color: var(--gris); font-size: 18px; }
+  .raccourcis { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .raccourcis button { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--lavande-trait); background: var(--blanc); color: var(--violet-nuit); cursor: pointer; font-size: 14px; }
+  .raccourcis button:hover { border-color: var(--violet); }
+  .aide { margin-top: 10px; font-size: 14px; color: var(--gris); }
+  .resultats { margin: 18px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .resultats > div { background: var(--lavande); border-radius: var(--rayon); padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+  .resultats dt { font-size: 13px; color: var(--gris); }
+  .resultats dd { margin: 2px 0 0; font-size: 20px; font-weight: 700; color: var(--violet-nuit); }
+  .note { margin-top: 12px; font-size: 13px; color: var(--gris); }
+  .simulateur .bouton-principal { width: 100%; margin-top: 18px; }
+
+  .suivi { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .suivi li { font-size: 13px; color: var(--gris); border-top: 4px solid var(--lavande-trait); padding-top: 6px; }
+  .suivi li.fait, .suivi li.actif { border-top-color: var(--violet); color: var(--violet-nuit); }
+  .suivi li.actif { font-weight: 700; }
+  .etape-texte { margin-top: 12px; }
+  .recap { margin: 16px 0 0; padding: 0; list-style: none; border: 1px solid var(--gris-trait); border-radius: var(--rayon); }
+  .recap li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--gris-trait); }
+  .recap li:last-child { border-bottom: 0; }
+  .recap span:last-child { font-weight: 700; color: var(--violet-nuit); text-align: right; }
+  .case { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+  .case input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--violet); flex: none; }
+  .pile { margin-top: 20px; display: grid; gap: 10px; }
+  .succes { width: 56px; height: 56px; border-radius: 50%; background: var(--violet); color: var(--blanc); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+
+  @media (max-width: 960px) {
+    .grille { grid-template-columns: repeat(2, 1fr); }
+    .ouverture .conteneur { grid-template-columns: 1fr; gap: 36px; }
+    .etapes-liste { grid-template-columns: 1fr; gap: 20px; }
+  }
+  @media (max-width: 640px) {
+    .conteneur { padding: 0 18px; }
+    .nav a.nav-secondaire { display: none; }
+    .ouverture { padding: 36px 0 36px; }
+    .ouverture h1 { font-size: 32px; }
+    .chapeau { font-size: 18px; }
+    .grille { grid-template-columns: 1fr; }
+    .tiroir-corps { padding: 20px 18px 28px; }
+    .resultats { gap: 8px; }
+    .resultats > div { padding: 10px; }
+    .resultats dd { font-size: 17px; }
+    .marque { font-size: 16px; }
+    .nav-long { display: none; }
+    .nav-court { display: inline; }
+    .tableau .col-fin { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .tiroir, .voile, .barre span { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bandeau-demo">
+  <div class="conteneur">Démo pédagogique d'un projet étudiant NEOMA : logements et chiffres fictifs, aucun investissement réel.</div>
+</div>
+
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="#haut" aria-label="Rénover par les loyers, retour en haut">
+      <span class="marque-logo" aria-hidden="true"><i style="background:var(--dpe-g)"></i><i style="background:var(--dpe-e)"></i><i style="background:var(--dpe-d)"></i><i style="background:var(--violet)"></i></span>
+      Rénover par les loyers
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="nav-secondaire" href="#comment">Comment ça marche</a>
+      <a class="nav-secondaire" href="#logements">Logements</a>
+      <a href="#portefeuille"><span class="nav-long">Mon portefeuille</span><span class="nav-court">Portefeuille</span><span class="pastille" id="compteur" aria-label="placements">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+  <section class="ouverture" aria-labelledby="titre-principal">
+    <div class="conteneur">
+      <div>
+        <h1 id="titre-principal">Financez la rénovation d'un logement loué. Touchez une part de ses loyers.</h1>
+        <p class="chapeau">Le propriétaire rénove sans avancer d'argent. Vous investissez dès 50&nbsp;€ et recevez chaque mois une part des loyers, pendant la durée fixée au contrat.</p>
+        <div class="actions">
+          <a class="bouton-principal" href="#logements">Voir les logements</a>
+          <a class="bouton-secondaire" href="#comment">Comment ça marche</a>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <div class="echelle" role="img" aria-label="Étiquette énergie de A à G : le logement passe de la classe G avant travaux à la classe D après travaux">
+          <div class="echelle-ligne"><span class="echelle-barre dpe-a" style="width:34%">A</span></div>
+          <div class="echelle-ligne"><span class="echelle-barre dpe-b" style="width:40%">B</span></div>
+          <div class="echelle-ligne"><span class="echelle-barre dpe-c" style="width:46%">C</span></div>
+          <div class="echelle-ligne"><span class="echelle-barre dpe-d" style="width:52%">D</span><span class="repere repere-apres">Après travaux</span></div>
+          <div class="echelle-ligne"><span class="echelle-barre dpe-e" style="width:58%">E</span></div>
+          <div class="echelle-ligne"><span class="echelle-barre dpe-f" style="width:64%">F</span></div>
+          <div class="echelle-ligne"><span class="echelle-barre dpe-g" style="width:70%">G</span><span class="repere repere-avant">Avant travaux</span></div>
+        </div>
+        <figcaption class="echelle-legende">Chaque projet fait sortir un logement loué des classes F ou G de l'étiquette énergie.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="etapes" id="comment" aria-labelledby="titre-comment">
+    <div class="conteneur">
+      <h2 id="titre-comment">Comment ça marche</h2>
+      <ol class="etapes-liste">
+        <li><span class="etape-num" aria-hidden="true">1</span><div><h3>Choisissez un logement</h3><p>Chaque fiche indique la ville, les travaux, le niveau de risque et le rendement visé.</p></div></li>
+        <li><span class="etape-num" aria-hidden="true">2</span><div><h3>Investissez dès 50&nbsp;€</h3><p>Vous achetez des tokens. Un token est une obligation de 50&nbsp;€, inscrite sur la blockchain.</p></div></li>
+        <li><span class="etape-num" aria-hidden="true">3</span><div><h3>Recevez votre part des loyers</h3><p>Après les travaux, vous êtes payé chaque mois, jusqu'à la fin du contrat.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="logements" id="logements" aria-labelledby="titre-logements">
+    <div class="conteneur">
+      <div class="titre-rangee">
+        <h2 id="titre-logements">Logements à financer</h2>
+        <p class="compte" id="compte" aria-live="polite"></p>
+      </div>
+      <div class="filtres" role="group" aria-label="Filtrer par niveau de risque">
+        <button class="filtre" type="button" data-filtre="0" aria-pressed="true">Tous</button>
+        <button class="filtre" type="button" data-filtre="1" aria-pressed="false">Risque faible</button>
+        <button class="filtre" type="button" data-filtre="2" aria-pressed="false">Risque modéré</button>
+        <button class="filtre" type="button" data-filtre="3" aria-pressed="false">Risque élevé</button>
+      </div>
+      <div class="grille" id="grille"></div>
+    </div>
+  </section>
+
+  <section class="portefeuille" id="portefeuille" aria-labelledby="titre-portefeuille">
+    <div class="conteneur">
+      <h2 id="titre-portefeuille" tabindex="-1">Mon portefeuille</h2>
+      <div id="contenu-portefeuille"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <p><strong>Démo pédagogique.</strong> Réalisée par des étudiants de NEOMA Business School pour un projet Finance : blockchain et IA (décembre 2026). Les logements, montants et rendements sont fictifs. Aucun investissement réel n'est possible sur ce site.</p>
+    <p>Équipe : Hugo Barbero, Zakaria El Halfi, Mohammed El Moumen, Ismail Khalloufi, Pierre-Amel Vincent, Chloé Tomé.</p>
+  </div>
+</footer>
+
+<div class="voile" id="voile"></div>
+<aside class="tiroir" id="tiroir" role="dialog" aria-modal="true" aria-labelledby="tiroir-titre">
+  <div class="tiroir-entete">
+    <button class="bouton-fermer" type="button" data-action="fermer">Fermer
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="tiroir-corps" id="tiroir-corps"></div>
+</aside>
+
+<script>
+/* ===== Données de la démo (fictives) =====
+   Rendement = taux de rendement des versements nets :
+   part des loyers, moins 10 % de frais de la société de projet (assurance, comptabilité, registre),
+   moins 3 % de réserve, moins la vacance prévue. */
+const FRAIS = 0.10, RESERVE = 0.03, TOKEN = 50, FIN_TRAVAUX = 2027;
+const LOGEMENTS = [
+  { id: "rouen", ville: "Rouen", type: "T2", surface: 45, avant: "G", apres: "D", loyer: 600, part: 0.30, duree: 12,
+    travaux: 15000, frais: 2000, aides: 2000, vacance: 0.05, risque: 2, collecte: 10200,
+    texte: "C'est le T2 de Michel, l'exemple de notre présentation. Loué 600 € par mois et classé G, il ne pouvait plus être reloué. Travaux : isolation des murs, fenêtres double vitrage, ventilation et radiateurs à inertie.",
+    pourquoi: "Vacance prévue : 5 % du temps. Travaux importants : trois classes énergie à gagner." },
+  { id: "lyon", ville: "Lyon 8e", type: "Studio", surface: 26, avant: "F", apres: "C", loyer: 640, part: 0.15, duree: 12,
+    travaux: 8500, frais: 1150, aides: 1050, vacance: 0.03, risque: 1, collecte: 8600,
+    texte: "Loué 640 € par mois, classé F. Travaux : fenêtres double vitrage, isolation du sol et chauffe-eau thermodynamique.",
+    pourquoi: "Vacance prévue : 3 % du temps. Travaux légers et petite part des loyers cédée." },
+  { id: "reims", ville: "Reims", type: "T3", surface: 62, avant: "G", apres: "C", loyer: 690, part: 0.30, duree: 12,
+    travaux: 17000, frais: 2250, aides: 2150, vacance: 0.05, risque: 2, collecte: 5150,
+    texte: "Loué 690 € par mois, classé G. Travaux : isolation des murs, fenêtres double vitrage et pompe à chaleur.",
+    pourquoi: "Vacance prévue : 5 % du temps. Gros chantier : quatre classes énergie à gagner." },
+  { id: "havre", ville: "Le Havre", type: "T2", surface: 40, avant: "F", apres: "D", loyer: 520, part: 0.30, duree: 12,
+    travaux: 12000, frais: 1600, aides: 1650, vacance: 0.08, risque: 3, collecte: 9800,
+    texte: "Loué 520 € par mois, classé F. Travaux : isolation des murs par l'intérieur, fenêtres et ventilation.",
+    pourquoi: "Vacance prévue : 8 % du temps. Loyer plus bas, donc moins de marge si le logement reste vide." },
+  { id: "lille", ville: "Lille", type: "T1", surface: 30, avant: "G", apres: "D", loyer: 560, part: 0.25, duree: 10,
+    travaux: 10750, frais: 1450, aides: 1300, vacance: 0.03, risque: 1, collecte: 2650,
+    texte: "Loué 560 € par mois, classé G. Travaux : isolation des murs, fenêtres double vitrage et radiateurs à inertie.",
+    pourquoi: "Vacance prévue : 3 % du temps. Contrat court : 10 ans." },
+  { id: "troyes", ville: "Troyes", type: "Maison", surface: 85, avant: "G", apres: "D", loyer: 680, part: 0.35, duree: 15,
+    travaux: 21000, frais: 2800, aides: 3100, vacance: 0.08, risque: 3, collecte: 12400,
+    texte: "Louée 680 € par mois, classée G. Travaux : isolation des combles et des murs, pompe à chaleur et fenêtres.",
+    pourquoi: "Vacance prévue : 8 % du temps. Contrat long : 15 ans." }
+];
+const RISQUES = { 1: "faible", 2: "modéré", 3: "élevé" };
+/* Espaces insécables du français : avant €, %, : et entre un nombre et son unité */
+const fr = (t) => t.replace(/ (€|%|:|ans\b|m²)/g, "\u00a0$1").replace(/(\d) (\d{3})\b/g, "$1\u00a0$2");
+
+/* ===== Calculs ===== */
+const aFinancer = (l) => l.travaux + l.frais - l.aides;
+const reste = (l) => Math.max(0, aFinancer(l) - l.collecte);
+const versementMensuelTotal = (l) => l.loyer * l.part;
+const netAnnuel = (l) => l.loyer * 12 * l.part * (1 - FRAIS) * (1 - RESERVE) * (1 - l.vacance);
+function rendement(l) {
+  const P = aFinancer(l), N = netAnnuel(l), n = l.duree;
+  let bas = 0.000001, haut = 0.5;
+  for (let i = 0; i < 100; i++) {
+    const r = (bas + haut) / 2;
+    const valeur = N * (1 - Math.pow(1 + r, -n)) / r;
+    if (valeur > P) bas = r; else haut = r;
+  }
+  return (bas + haut) / 2;
+}
+const parMois = (l, montant) => netAnnuel(l) * (montant / aFinancer(l)) / 12;
+
+/* ===== Mise en forme (français) ===== */
+const fEuro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const fEuro2 = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fPct = new Intl.NumberFormat("fr-FR", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const fPct0 = new Intl.NumberFormat("fr-FR", { style: "percent", maximumFractionDigits: 0 });
+const nb = (x) => new Intl.NumberFormat("fr-FR").format(x);
+const NBSP = "\u00a0";
+
+const icone = {
+  lieu: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>',
+  fleche: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  coche: '<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const titre = (l) => `${l.type} de ${l.surface}${NBSP}m²`;
+const tuiles = (l) => `<span class="passage" aria-label="Classe énergie ${l.avant} aujourd'hui, ${l.apres} après travaux">
+  <span class="tuile dpe-${l.avant.toLowerCase()}" aria-hidden="true">${l.avant}</span>${icone.fleche}<span class="tuile dpe-${l.apres.toLowerCase()}" aria-hidden="true">${l.apres}</span></span>`;
+const jauge = (n) => `<span class="jauge" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? "plein" : ""}"></i>`).join("")}</span>`;
+
+/* ===== État de la démo (en mémoire, remis à zéro au rechargement) ===== */
+const etat = { filtre: 0, portefeuille: [], parcours: null, declencheur: null };
+
+/* ===== Fiches ===== */
+function ficheHTML(l) {
+  const total = aFinancer(l), pct = Math.min(1, l.collecte / total), complet = reste(l) === 0;
+  return `<article class="fiche">
+    <div class="fiche-haut">${tuiles(l)}${complet ? '<span class="etat-finance">Financé</span>' : ""}</div>
+    <div>
+      <h3>${titre(l)}</h3>
+      <p class="lieu">${icone.lieu}${l.ville}</p>
+    </div>
+    <div class="chiffres">
+      <div><div class="chiffre-valeur grand">${fPct.format(rendement(l))}</div><div class="chiffre-libelle">visé par an</div></div>
+      <div><div class="chiffre-valeur">${l.duree}${NBSP}ans</div><div class="chiffre-libelle">durée</div></div>
+      <div class="risque"><div>${jauge(l.risque)}</div><div class="chiffre-libelle">Risque ${RISQUES[l.risque]}</div></div>
+    </div>
+    <div>
+      <div class="collecte-texte"><span>${fEuro.format(l.collecte)} sur ${fEuro.format(total)}</span><span>${fPct0.format(pct)}</span></div>
+      <div class="barre" role="progressbar" aria-label="Montant collecté" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct * 100)}"><span style="width:${pct * 100}%"></span></div>
+    </div>
+    <button type="button" class="${complet ? "bouton-secondaire" : "bouton-principal"}" data-ouvrir="${l.id}">Voir le logement</button>
+  </article>`;
+}
+function afficherFiches() {
+  const liste = LOGEMENTS.filter((l) => etat.filtre === 0 || l.risque === etat.filtre);
+  document.getElementById("grille").innerHTML = liste.map(ficheHTML).join("");
+  document.getElementById("compte").textContent = `${liste.length} logement${liste.length > 1 ? "s" : ""}`;
+}
+
+/* ===== Portefeuille ===== */
+function afficherPortefeuille() {
+  const zone = document.getElementById("contenu-portefeuille");
+  document.getElementById("compteur").textContent = etat.portefeuille.length;
+  if (!etat.portefeuille.length) {
+    zone.innerHTML = `<div class="vide"><p>Vous n'avez pas encore investi. Choisissez un logement et testez un placement.</p><a class="bouton-secondaire" href="#logements">Voir les logements</a></div>`;
+    return;
+  }
+  let totalPlace = 0, totalMois = 0;
+  const lignes = etat.portefeuille.map((p) => {
+    const l = LOGEMENTS.find((x) => x.id === p.id);
+    const mois = parMois(l, p.montant);
+    totalPlace += p.montant; totalMois += mois;
+    return `<tr><td>${titre(l)}, ${l.ville}</td><td class="nombre">${nb(p.montant / TOKEN)}</td><td class="nombre">${fEuro.format(p.montant)}</td><td class="nombre">${fEuro2.format(mois)}</td><td class="col-fin">${FIN_TRAVAUX + l.duree}</td></tr>`;
+  }).join("");
+  zone.innerHTML = `<div class="resume">
+      <div><div class="resume-valeur">${fEuro.format(totalPlace)}</div><div class="resume-libelle">investis</div></div>
+      <div><div class="resume-valeur">${fEuro2.format(totalMois)}</div><div class="resume-libelle">de versements estimés par mois, après les travaux</div></div>
+    </div>
+    <table class="tableau">
+      <thead><tr><th scope="col">Logement</th><th scope="col" class="nombre">Tokens</th><th scope="col" class="nombre">Montant</th><th scope="col" class="nombre">Par mois</th><th scope="col" class="col-fin">Fin du contrat</th></tr></thead>
+      <tbody>${lignes}</tbody>
+    </table>`;
+}
+
+/* ===== Tiroir : fiche détaillée, simulation et investissement ===== */
+const corps = document.getElementById("tiroir-corps");
+const tiroir = document.getElementById("tiroir");
+const voile = document.getElementById("voile");
+
+function ouvrirTiroir(id, declencheur) {
+  etat.parcours = { id, montant: Math.min(500, reste(LOGEMENTS.find((l) => l.id === id))) || 0, etape: 0 };
+  etat.declencheur = declencheur || null;
+  afficherTiroir();
+  tiroir.classList.add("ouvert");
+  voile.classList.add("ouvert");
+  document.querySelectorAll("main, header, footer, .bandeau-demo").forEach((el) => (el.inert = true));
+  document.body.style.overflow = "hidden";
+}
+function fermerTiroir() {
+  tiroir.classList.remove("ouvert");
+  voile.classList.remove("ouvert");
+  document.querySelectorAll("main, header, footer, .bandeau-demo").forEach((el) => (el.inert = false));
+  document.body.style.overflow = "";
+  etat.parcours = null;
+  if (etat.declencheur && document.body.contains(etat.declencheur)) etat.declencheur.focus();
+}
+function focaliserTitre() {
+  const t = document.getElementById("tiroir-titre");
+  if (t) t.focus();
+}
+
+function vueDetail(l) {
+  const restant = reste(l), complet = restant === 0;
+  const simulation = complet
+    ? `<div class="simulateur"><h3>Logement entièrement financé</h3><p class="etape-texte">La collecte est terminée et les travaux ont démarré. Les versements commenceront à la fin du chantier.</p></div>`
+    : `<div class="simulateur">
+        <h3>Simulez votre placement</h3>
+        <label for="montant">Montant à placer</label>
+        <div class="saisie">
+          <button type="button" class="pas" data-action="moins" aria-label="Retirer 50 €">−</button>
+          <div class="champ"><input id="montant" type="number" inputmode="numeric" min="${TOKEN}" max="${restant}" step="${TOKEN}" value="${etat.parcours.montant}"><span>€</span></div>
+          <button type="button" class="pas" data-action="plus" aria-label="Ajouter 50 €">+</button>
+        </div>
+        <div class="raccourcis">${[100, 500, 1000].filter((m) => m <= restant).map((m) => `<button type="button" data-montant="${m}">${fEuro.format(m)}</button>`).join("")}</div>
+        <p class="aide" id="aide-montant">Par tranches de 50${NBSP}€ : un token vaut 50${NBSP}€. Il reste ${fEuro.format(restant)} à financer.</p>
+        <dl class="resultats">
+          <div><dt>Chaque mois</dt><dd id="r-mois"></dd></div>
+          <div><dt>Pendant</dt><dd>${l.duree}${NBSP}ans</dd></div>
+          <div><dt>Total versé (capital inclus)</dt><dd id="r-total"></dd></div>
+        </dl>
+        <p class="note">Estimation après les frais de la société de projet (assurance, comptabilité, registre) et une réserve de 3${NBSP}%. Rien n'est garanti : vos versements dépendent des loyers réellement payés. Taux actuariel indicatif avant fiscalité personnelle et sans valeur de revente.</p>
+        <button type="button" class="bouton-principal" data-action="investir" id="bouton-investir"></button>
+      </div>`;
+  return `<h2 id="tiroir-titre" tabindex="-1">${titre(l)} à ${l.ville}</h2>
+    <p class="sous-titre">${tuiles(l)}<span>Classe ${l.avant} aujourd'hui, ${l.apres} après travaux</span></p>
+    <p class="description">${fr(l.texte)}</p>
+    <dl class="faits">
+      <div><dt>Loyer actuel</dt><dd>${fEuro.format(l.loyer)} par mois</dd></div>
+      <div><dt>Part des loyers pour les investisseurs</dt><dd>${fPct0.format(l.part)} pendant ${l.duree}${NBSP}ans</dd></div>
+      <div><dt>Versé aux investisseurs</dt><dd>${fEuro.format(versementMensuelTotal(l))} par mois<small>au total, à partager selon les tokens</small></dd></div>
+      <div><dt>Montant à financer</dt><dd>${fEuro.format(aFinancer(l))}<small>${fEuro.format(l.travaux)} de travaux + ${fEuro.format(l.frais)} de frais de service − ${fEuro.format(l.aides)} d'aides</small></dd></div>
+      <div><dt>Rendement visé</dt><dd>${fPct.format(rendement(l))} par an</dd></div>
+    </dl>
+    <div class="encadre-risque">${jauge(l.risque)} <strong>Risque ${RISQUES[l.risque]}.</strong> ${fr(l.pourquoi)}</div>
+    ${simulation}`;
+}
+
+function suiviHTML(etape) {
+  const noms = ["Identité", "Signature", "Confirmation"];
+  return `<ol class="suivi" aria-label="Étape ${etape} sur 3">${noms.map((n, i) => `<li class="${i + 1 < etape ? "fait" : i + 1 === etape ? "actif" : ""}">${i + 1}. ${n}</li>`).join("")}</ol>`;
+}
+function vueEtape(l) {
+  const p = etat.parcours, tokens = p.montant / TOKEN, mois = parMois(l, p.montant);
+  if (p.etape === 1) {
+    return `${suiviHTML(1)}<h2 id="tiroir-titre" tabindex="-1">Vérifiez votre identité</h2>
+      <p class="etape-texte">Sur la vraie plateforme, la loi impose de vérifier l'identité de chaque investisseur avant tout placement. Dans cette démo, l'étape est simulée.</p>
+      <ul class="recap"><li><span>Pièce d'identité</span><span>Vérifiée (démo)</span></li><li><span>Test de connaissances</span><span>Réussi (démo)</span></li></ul>
+      <div class="pile"><button type="button" class="bouton-principal" data-action="etape-2">Continuer</button><button type="button" class="bouton-secondaire" data-action="retour">Revenir au logement</button></div>`;
+  }
+  if (p.etape === 2) {
+    return `${suiviHTML(2)}<h2 id="tiroir-titre" tabindex="-1">Signez votre souscription</h2>
+      <ul class="recap">
+        <li><span>Logement</span><span>${titre(l)}, ${l.ville}</span></li>
+        <li><span>Tokens</span><span>${nb(tokens)} × 50${NBSP}€ = ${fEuro.format(p.montant)}</span></li>
+        <li><span>Ce que vous achetez</span><span>Des obligations de la société de projet</span></li>
+        <li><span>Versement estimé</span><span>${fEuro2.format(mois)} par mois pendant ${l.duree}${NBSP}ans</span></li>
+      </ul>
+      <label class="case"><input type="checkbox" id="accord"> <span>J'ai compris que je peux perdre une partie de mon argent si les loyers ne sont pas payés.</span></label>
+      <div class="pile"><button type="button" class="bouton-principal" data-action="signer" id="bouton-signer" disabled>Signer et investir ${fEuro.format(p.montant)}</button><button type="button" class="bouton-secondaire" data-action="retour">Revenir au logement</button></div>`;
+  }
+  return `${suiviHTML(3)}<div class="succes">${icone.coche}</div>
+    <h2 id="tiroir-titre" tabindex="-1">Votre placement est enregistré</h2>
+    <p class="etape-texte">Vos ${nb(tokens)} tokens sont dans votre portefeuille. Premier versement à la fin des travaux, dans environ 5 mois, puis chaque mois pendant ${l.duree}${NBSP}ans.</p>
+    <p class="note">Démo : aucun paiement n'a été effectué.</p>
+    <div class="pile"><button type="button" class="bouton-principal" data-action="voir-portefeuille">Voir mon portefeuille</button><button type="button" class="bouton-secondaire" data-action="fermer">Voir d'autres logements</button></div>`;
+}
+
+function afficherTiroir() {
+  const l = LOGEMENTS.find((x) => x.id === etat.parcours.id);
+  corps.innerHTML = etat.parcours.etape === 0 ? vueDetail(l) : vueEtape(l);
+  corps.scrollTop = 0;
+  if (etat.parcours.etape === 0) majSimulation();
+  requestAnimationFrame(focaliserTitre);
+}
+
+function normaliser(valeur, l) {
+  const max = reste(l);
+  let m = Math.round((Number(valeur) || 0) / TOKEN) * TOKEN;
+  return Math.min(max, Math.max(TOKEN, m));
+}
+function majSimulation() {
+  const l = LOGEMENTS.find((x) => x.id === etat.parcours.id);
+  const champ = document.getElementById("montant");
+  if (!champ) return;
+  const m = etat.parcours.montant;
+  document.getElementById("r-mois").textContent = fEuro2.format(parMois(l, m));
+  document.getElementById("r-total").textContent = fEuro.format(parMois(l, m) * 12 * l.duree);
+  document.getElementById("bouton-investir").textContent = `Investir ${fEuro.format(m)}`;
+}
+
+/* ===== Événements ===== */
+document.getElementById("grille").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ouvrir]");
+  if (b) ouvrirTiroir(b.dataset.ouvrir, b);
+});
+document.querySelector(".filtres").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-filtre]");
+  if (!b) return;
+  etat.filtre = Number(b.dataset.filtre);
+  document.querySelectorAll(".filtre").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  afficherFiches();
+});
+voile.addEventListener("click", fermerTiroir);
+tiroir.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b || !etat.parcours) { if (b && b.dataset.action === "fermer") fermerTiroir(); return; }
+  const l = LOGEMENTS.find((x) => x.id === etat.parcours.id);
+  const p = etat.parcours;
+  if (b.dataset.montant) { p.montant = normaliser(b.dataset.montant, l); document.getElementById("montant").value = p.montant; majSimulation(); return; }
+  switch (b.dataset.action) {
+    case "fermer": fermerTiroir(); break;
+    case "moins": p.montant = normaliser(p.montant - TOKEN, l); document.getElementById("montant").value = p.montant; majSimulation(); break;
+    case "plus": p.montant = normaliser(p.montant + TOKEN, l); document.getElementById("montant").value = p.montant; majSimulation(); break;
+    case "investir": p.montant = normaliser(document.getElementById("montant").value, l); p.etape = 1; afficherTiroir(); break;
+    case "etape-2": p.etape = 2; afficherTiroir(); break;
+    case "retour": p.etape = 0; afficherTiroir(); break;
+    case "signer": {
+      l.collecte += p.montant;
+      const existant = etat.portefeuille.find((x) => x.id === l.id);
+      if (existant) existant.montant += p.montant; else etat.portefeuille.push({ id: l.id, montant: p.montant });
+      p.etape = 3; afficherTiroir(); afficherFiches(); afficherPortefeuille(); break;
+    }
+    case "voir-portefeuille": {
+      etat.declencheur = null; fermerTiroir();
+      document.getElementById("portefeuille").scrollIntoView();
+      document.getElementById("titre-portefeuille").focus({ preventScroll: true });
+      break;
+    }
+  }
+});
+tiroir.addEventListener("input", (e) => {
+  if (!etat.parcours) return;
+  if (e.target.id === "accord") { document.getElementById("bouton-signer").disabled = !e.target.checked; return; }
+  if (e.target.id === "montant") {
+    const l = LOGEMENTS.find((x) => x.id === etat.parcours.id);
+    const v = Number(e.target.value);
+    if (v >= TOKEN) { etat.parcours.montant = Math.min(reste(l), Math.round(v / TOKEN) * TOKEN); majSimulation(); }
+  }
+});
+tiroir.addEventListener("change", (e) => {
+  if (e.target.id !== "montant" || !etat.parcours) return;
+  const l = LOGEMENTS.find((x) => x.id === etat.parcours.id);
+  etat.parcours.montant = normaliser(e.target.value, l);
+  e.target.value = etat.parcours.montant;
+  majSimulation();
+});
+document.addEventListener("keydown", (e) => {
+  if (!etat.parcours) return;
+  if (e.key === "Escape") { fermerTiroir(); return; }
+  if (e.key === "Tab") {
+    const elements = [...tiroir.querySelectorAll("button:not([disabled]), input, [href], [tabindex]:not([tabindex='-1'])")];
+    if (!elements.length) return;
+    const premier = elements[0], dernier = elements[elements.length - 1];
+    if (e.shiftKey && (document.activeElement === premier || !tiroir.contains(document.activeElement))) { e.preventDefault(); dernier.focus(); }
+    else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+  }
+});
+
+afficherFiches();
+afficherPortefeuille();
+</script>
+</body>
+</html>
